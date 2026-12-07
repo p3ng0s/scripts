@@ -163,9 +163,9 @@ function add_ssh_keyz() {
 
 function powershell_notes() {
 	local md_result
-	local checklist_path=$HOME/Documents/notes/Checklists/Tactic\ Techniques\ Procedures/
+	local checklist_path=$HOME/Documents/notes/ttp/
 
-	[[ "$(cat /etc/hostname)" = "p3ng0s-live" || -d /home/p4p1-live/ ]] && checklist_path=$HOME/loot/notes/Checklists/Tactic\ Techniques\ Procedures/
+	[[ "$(cat /etc/hostname)" = "p3ng0s-live" || -d /home/p4p1-live/ ]] && checklist_path=$HOME/loot/notes/ttp/
 	[[ -d "$checklist_path" ]] || { notify-send -i /etc/p3ng0s/icons/p3ng0s.png  -a "system" $'Did not find checklist data!'; return 1; }
 	md_result=$(find "$checklist_path" -name "*.md" \
 	| xargs -I {} awk 'tolower($0) ~ /^```powershell/{found=1; next} /^```/{found=0} found' '{}' \
